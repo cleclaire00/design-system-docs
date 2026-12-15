@@ -28,7 +28,12 @@ PMs, designers, developers, and AI agents. If you are an AI agent, follow sectio
 4. **Use the XactCore Figma library for new work.** "MUI - Admin" is an older Figma-only library with no matching theme in code. Some existing design files still use its components. Don't use its components, typography styles or color variables in new designs. When you edit an existing design, `TODO: confirm` whether to swap its components to XactCore or leave them. **Open decision.**
 5. **Big visual changes need review.** Run any dramatic visual shift past the PM and the product designer first.
 6. **Accessibility:** target WCAG 2.1 AA (contrast, visible focus, keyboard access, correct ARIA).
-7. **Do not guess.** If a token, state, or component is missing, flag it. Do not invent a value.
+7. **Icons: Rounded style only. This rule is strict.** Every icon must be the Rounded style of Google's [Material Icons](https://fonts.google.com/icons?icon.set=Material+Icons). Do not use the Filled, Outlined, Sharp, or Two tone styles, and do not use icons from other sets.
+   - **Only approved exceptions:** the `file_export` export icon (a Material Symbols icon) and the FileIcon component (both in section 6). Nothing else is exempt.
+   - **No Rounded icon fits?** Do not substitute another style or set. Request a custom icon through the component request process. `TODO: confirm` the intake steps.
+   - **In code,** the Rounded style is the `Rounded` suffix on `@mui/icons-material` imports, for example `@mui/icons-material/DeleteRounded` (MUI v7 icons docs: https://v7.mui.com/material-ui/icons/).
+   - **Filled vs outlined is a separate, open decision.** Some icons (roughly a quarter, by eyeball estimate, not counted) come in two forms as separate icons in the same Rounded style, for example Favorite (filled) and Favorite Border (outlined). This rule sets the style (Rounded), not the form. The icon recognition study is still deciding where each form is used. `TODO: confirm` the exact `@mui/icons-material` import names for the border forms.
+8. **Do not guess.** If a token, state, or component is missing, flag it. Do not invent a value.
 
 ## 4. Naming
 
@@ -181,6 +186,7 @@ From the working agreement with the lead dev (draft process):
 
 ## 9. Open questions
 
+- **Icon import names:** the Rounded rule uses the Material Icons set, where the outlined form of an icon is a separate icon (for example Favorite Border). What are the exact `@mui/icons-material` import names for these border forms? (`@mui/icons-material` covers Material Icons only, not Material Symbols.)
 - `background.recessed` is missing its values, description, and component usage (see 5.4).
 - Does the token export in the repo include the later Alert and lightGreen fixes (see 5.6)?
 - What are the exact mappings between Figma variable paths and code token keys?
